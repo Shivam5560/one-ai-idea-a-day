@@ -1,6 +1,6 @@
 // The path: one line for each day, "title|question". A new year is added at the end; days are never renumbered.
 // tools/check.mjs sets READY when a day has passed its checks. START is the date of day 1; while it is empty, every ready day is open.
-const READY=2,START='';
+const READY=3,START='';
 const PARTS=[
 {to:12,tone:'ask',title:'Words into numbers',line:'How text becomes something a machine can add and compare.',days:`
 What encoding means|Is an LLM an encoder?
