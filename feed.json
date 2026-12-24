@@ -1,6 +1,6 @@
 {
  "start": "",
- "ready": 1,
+ "ready": 2,
  "files": {
   "index.html": "4afd490b6c53da4f42934adf0b284366066faedb693ce0cf5ba05c3848ae77b2",
   "app.css": "73c79beed3dafb8e1b1babe5869bec0c100968dc51d5005a64cff7511ca38f2f",
@@ -9,12 +9,13 @@
   "kit.js": "d4f8f68088c78afa24bd8273a6787fe493a93800ddd06b5edcd6cf35730942fd",
   "worlds.js": "40efdde305d27d2b8b70c0c3c40dd4c32ca4d4fd955d0f57d4a7ae8e89032e0f",
   "charts.js": "f5dde01a8dc25f94ca963af2f8ef5ac18f9206c62ea583be5b057aa805fd662b",
-  "course.js": "1de5090e06f9ec5e638d01db2e1a1b9dcdcbfbc3c0a2ab64b9f1cea92252b0a7",
+  "course.js": "fca961312ecc621c0b4ec321dddde05ca8398f877cab4c23871280c56ff18b58",
   "fonts.css": "9ed088de7e8f2f827bea5a434c62cc81c23bee69875096ddeeae33d8d024890d",
   "fonts/figtree-latin-ext.woff2": "f153aa07c1b16fbb12391c2512860c97819a0a9fd014f338b2b3f12496479d13",
   "fonts/figtree-latin.woff2": "8330490a01c60c196eae00b823de8102275aaa5862e7b76a7af21b8745338928",
   "fonts/gabarito-latin-ext.woff2": "6ec63e9aedc0fc7cb8137c1931dac0ea121a9cd7eb5bf8dd2cf475c5e7fcf450",
   "fonts/gabarito-latin.woff2": "3f5e6ec227ca614c873d8e0b2502c64d99e96fe3d1bb9f996ab46d2769ad9a2c",
-  "days/day-01.js": "246193f47b08024241e016dba9fa72ae58abca1745ba7756467d39a3f7dd8f06"
+  "days/day-01.js": "246193f47b08024241e016dba9fa72ae58abca1745ba7756467d39a3f7dd8f06",
+  "days/day-02.js": "9258ea7dd6eecd7e69c53be86b610b295dcf140ae52e0d11e93be82b8e7f2cd0"
  }
 }
