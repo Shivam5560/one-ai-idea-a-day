@@ -15,7 +15,9 @@
   "fonts/figtree-latin.woff2": "8330490a01c60c196eae00b823de8102275aaa5862e7b76a7af21b8745338928",
   "fonts/gabarito-latin-ext.woff2": "6ec63e9aedc0fc7cb8137c1931dac0ea121a9cd7eb5bf8dd2cf475c5e7fcf450",
   "fonts/gabarito-latin.woff2": "3f5e6ec227ca614c873d8e0b2502c64d99e96fe3d1bb9f996ab46d2769ad9a2c",
-  "days/day-01.js": "246193f47b08024241e016dba9fa72ae58abca1745ba7756467d39a3f7dd8f06",
+  "lib/cl100k.js": "b5ab78f0198d39aaa4343c533b0dbdc560a1a7042214b1319a3809aa8513859b",
+  "lib/o200k.js": "7a8a7981c2a52794e248c977569e5789cbc7cea43c84b0a93c89b96dd22a1bc7",
+  "days/day-01.js": "807335eb0fb3880a2028bdcb0847f0a5efe5d1b30389b3fe4a62f8c72584d460",
   "days/day-02.js": "9258ea7dd6eecd7e69c53be86b610b295dcf140ae52e0d11e93be82b8e7f2cd0",
   "days/day-03.js": "31a2c8b26461288a21fd69423efd7fc8413a52d5121f8cab51df8e95d3dd65ea"
  }

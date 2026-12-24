@@ -5,7 +5,7 @@ import{createServer}from'node:http';import{createHash}from'node:crypto';import{r
 const ROOT=fileURLToPath(new URL('..',import.meta.url)),at=f=>join(ROOT,f),pad=n=>String(n).padStart(2,'0');
 const course=()=>vm.runInNewContext(rd(at('course.js'),'utf8')+';({READY,START,PARTS,COURSE})');
 const feed=()=>{const{READY,START}=course(),files={};
-  for(const f of['index.html','app.css','app.js','kit.css','kit.js','worlds.js','charts.js','course.js','fonts.css',...readdirSync(at('fonts')).filter(f=>f.endsWith('.woff2')).map(f=>'fonts/'+f),...Array.from({length:READY},(_,i)=>`days/day-${pad(i+1)}.js`)])files[f]=createHash('sha256').update(rd(at(f))).digest('hex');
+  for(const f of['index.html','app.css','app.js','kit.css','kit.js','worlds.js','charts.js','course.js','fonts.css',...readdirSync(at('fonts')).filter(f=>f.endsWith('.woff2')).map(f=>'fonts/'+f),...readdirSync(at('lib')).filter(f=>f.endsWith('.js')).map(f=>'lib/'+f),...Array.from({length:READY},(_,i)=>`days/day-${pad(i+1)}.js`)])files[f]=createHash('sha256').update(rd(at(f))).digest('hex');
   wr(at('feed.json'),JSON.stringify({start:START,ready:READY,files},null,1)+'\n')};
 if(process.argv.includes('--feed')){feed();process.exit()}
 const N=+process.argv[2],publish=process.argv.includes('--publish'),bad=new Set(),note=new Set();
@@ -57,6 +57,8 @@ async function card(page,tag,i,still){
   const B=S.locator('.face button:visible:not([disabled])'),n=kinds[i]==='pic'?await B.count():0;
   for(let b=0;b<n;b++){await B.nth(b).click();await page.waitForTimeout(still?40:1300);say(`button ${b+1}`,await page.evaluate(look,i));
     if(!still&&b<n-1)await page.screenshot({path:join(shots,`${pad(i+1)}-${b+1}.png`)})}
+  const I=S.locator('input:visible:not([type=range])'),fields=await I.count();
+  for(let b=0;b<fields;b++){await I.nth(b).fill('Hello नमस्ते 🦜 unbelievable');await page.waitForTimeout(still?500:1500);say('own text',await page.evaluate(look,i));if(!still)await page.screenshot({path:join(shots,`${pad(i+1)}-own.png`)})}
   if(await page.locator('#mid').textContent()==='Go deeper'&&await page.locator('#mid').isVisible()){await page.locator('#mid').click();await page.waitForTimeout(still?40:600);
     (await page.evaluate(()=>{const b=document.querySelector('#deep-b'),o=[];if(b.scrollWidth>b.clientWidth+1)o.push('wider than the sheet');
       /* in the tile a sideways swipe turns the Home page */

@@ -8,6 +8,7 @@ A course with one new day every day. A phone downloads the files that `feed.json
 | `course.js` | the path of topics, `READY` (days that are open) and `START` (date of day 1) |
 | `days/day-NN.js` | one file for each day |
 | `covered.md` | what was taught, with ideas and sources; written by the check |
+| `lib/` | the real tokenizers of GPT-4 and GPT-4o for a card; from gpt-tokenizer 4.1.2 (MIT) |
 | `tools/check.mjs` | the gate: only a day without faults is opened |
 | `tools/setup.sh` | installs the browser for the check in a cloud session |
 | `feed.json` | what the phone downloads; written by the check, never by hand |

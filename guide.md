@@ -37,8 +37,9 @@ Someone who learns on the phone, a few minutes a day. They know the basics of ML
 - `pics.name=(st,ctl)=>{...}` fills `st` and returns the run. `states(ctl,names,show,ms)` makes 2 to 4 buttons that name what they show, and walks through them once. Sizes are in `cqw`; content stays above 62cqw, because the buttons stand below it. No text below 13px.
 - Show the mechanism: things move, open, fill, split, join. Use a new kind of picture on most cards. Do not repeat one from the last 7 days.
 - Pop (`#e8431f`) marks the one thing to look at. Colours come from `kit.css`, and `SERIES` in `charts.js`.
-- Give the CSS classes of a day a prefix of its own: `d02-` for day 2, `d117-` for day 117.
+- Give the CSS classes of a day a prefix of its own: `d02-` for day 2, `d117-` for day 117. This is also for the small ones inside a picture: short names such as `in`, `q`, `no`, `up`, `row` and `hot` already have a look in the shared styles, and the check does not see such a clash.
+- The font of the check in the cloud can be a little wider than on a Mac. Leave some room at the end of each line that may not wrap.
 - `lineChart`, `rankChart` and `pairChart` from `charts.js` work in the sheet: `<div data-live="name"></div>` calls `pics.name(el)`.
 - The scenery is `WORLD.fields` on every day; `pic()` in `app.js` draws it.
-- The phone shows the course with no network. Load nothing from outside: no script, font, picture or data. Everything a card needs is in its day file.
+- The phone shows the course with no network. Load nothing from outside: no script, font, picture or data. Everything a card needs is in its day file. The one exception: `lib/cl100k.js` and `lib/o200k.js` are the real tokenizers of GPT-4 and GPT-4o; day 1 shows how to load them when they are needed (`encode`, `decode`).
 - `.claude/skills/living-pictures/DESIGN.md` holds the design in full, and `reference/scenes.js` 26 finished pictures to learn from.

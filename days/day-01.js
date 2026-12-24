@@ -63,7 +63,7 @@ const SAMPLE=[['English','How are you today?',[['How',1],[' are',1],[' you',1],[
  ['Bengali','আজ আপনি কেমন আছেন?',[['আ',2],['জ',2],[' আ',2],['প',2],['ন',1],['ি',1],[' ক',2],['ে',1],['ম',2],['ন',1],[' আ',2],['ছ',2],['ে',1],['ন',1],['?',1]],[['আজ',1],[' আপনি',1],[' ক',1],['েমন',1],[' আ',1],['ছেন',1],['?',1]]],
  ['Ticket','Fix PROJ-273 before release',[['Fix',1],[' PRO',1],['J',1],['-',1],['273',1],[' before',1],[' release',1]],[['Fix',1],[' PRO',1],['J',1],['-',1],['273',1],[' before',1],[' release',1]]]];
 const TINT=['#dbe6f8','#fbdccf','#d2efe3','#f8e6bd','#e8dcf5'],sum=a=>a.reduce((n,x)=>n+x[1],0);
-let kits=null;const tools=()=>kits||(kits=Promise.all(['cl100k_base','o200k_base'].map(n=>import(`https://cdn.jsdelivr.net/npm/gpt-tokenizer@4.1.2/esm/encoding/${n}.js`))).catch(e=>{kits=null;throw e}));
+let kits=null;const tools=()=>kits||(kits=Promise.all(['cl100k','o200k'].map(n=>import(new URL(`lib/${n}.js`,document.baseURI)))).catch(e=>{kits=null;throw e}));
 /* a letter can need two or three tokens: join tokens until they read as text */
 const group=(k,t)=>{const o=[];let b=[];for(const i of k.encode(t)){b.push(i);const s=k.decode(b);if(!s.includes('\ufffd')){o.push([s,b.length]);b=[]}}if(b.length)o.push([k.decode(b),b.length]);return o};
 pics.count=el=>{
@@ -83,7 +83,7 @@ pics.seat=(st,ctl)=>{
 pics.table=(st,ctl)=>{
   const K=Object.keys(ROW).map(Number);
   st.innerHTML=`<div class="pap a-tab">${K.map(k=>`<div class="a-r"><span>${k}</span><span>${ROW[k][0]}</span>${ROW[k][1].map(v=>`<i style="background:${tint(v)}"></i>`).join('')}</div>`).join('')}</div><div class="pap a-out"></div>`;const r=$$('.a-r',st),o=$('.a-out',st);
-  return states(ctl,['The','dog','runs'],i=>{r.forEach((e,j)=>e.classList.toggle('hot',K[j]===IDS[i]));o.textContent=`${ROW[IDS[i]][0]} = ${ROW[IDS[i]][1].slice(0,4).map(f2).join(', ')} … 768 numbers`},1500)};
+  return states(ctl,['The','dog','runs'],i=>{r.forEach((e,j)=>e.classList.toggle('hot',K[j]===IDS[i]));o.textContent=`${ROW[IDS[i]][0]} = ${ROW[IDS[i]][1].slice(0,3).map(f2).join(', ')} … 768 numbers`},1500)};
 
 pics.bank=(st,ctl)=>{
   /* places: the last layer of BERT for "bank" in four sentences, laid flat (PCA) */
