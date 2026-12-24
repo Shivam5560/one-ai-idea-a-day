@@ -8,7 +8,7 @@ const TILE=new URLSearchParams(location.search).has('tile');root.classList.toggl
 /* the day by date, on the phone's own calendar. Before START, or without it, the last ready day counts */
 const dayNo=(start,now=new Date())=>{const[y,m,d]=start.split('-').map(Number);return Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(y,m-1,d))/864e5)+1};
 const today=()=>START?Math.max(1,Math.min(READY,dayNo(START))):READY,isOpen=n=>n>=1&&n<=(START?today():READY);
-/* how many new days are left. Under five, the nightly task has stopped and the cover says so */
+/* how many new days are left. Under five, the nightly task has stopped and the cover says so; not in the first nights, when the lead still grows */
 const left=()=>START?READY-dayNo(START):99;
 /* a sunflower: the sign for a finished day. 0 = later, 1 = the next one, 2 = done */
 const flower=k=>`<svg viewBox="0 0 40 56" aria-hidden="true">${k?`<path d="M20 55V${k>1?22:32}" stroke="#0d4148" stroke-width="3" stroke-linecap="round"/><path d="M20 46q9-1 11-9q-10 0-11 9M20 50q-9-1-11-9q10 0 11 9" fill="#0d4148"/>`:'<path d="M20 55v-7" stroke="#0d4148" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="46" r="3.4" fill="#0d4148"/>'}${k===1?'<g class="h-bud"><path d="M20 36q-9-3-7-14q3 2 4 4q1-5 3-8q2 3 3 8q1-2 4-4q2 11-7 14z" fill="#e8431f"/></g>':''}${k>1?`<g>${range(12).map(i=>`<ellipse cx="20" cy="6.5" rx="3.4" ry="7.5" fill="${i%2?'#ffb81f':'#ffd257'}" transform="rotate(${i*30} 20 18)"/>`).join('')}<circle cx="20" cy="18" r="7" fill="#5a2549"/></g>`:''}</svg>`;
@@ -47,7 +47,7 @@ const R=$('#reader'),track=$('#track'),mid=$('#mid'),prev=$('#prev'),next=$('#ne
 const loadDay=n=>DAYS[n]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=`days/day-${PAD(n)}.js`;s.onload=ok;s.onerror=no;document.head.append(s)});
 const pic=(sc,fns,seed)=>{sc.insertAdjacentHTML('afterbegin',land(sc.dataset.s,{seed,...W}));sc.insertAdjacentHTML('beforeend','<div class="st"></div><div class="ctl"></div>');return fns[sc.dataset.d]($('.st',sc),$('.ctl',sc),sc)};
 const face=(c,i,d)=>{
-  if(c.kind==='cover')return`<div class="face"><div class="f-pic"></div><div class="f-t"><h1>${c.t}</h1><p>${c.p}</p>${left()<5?`<p class="low">No new days have arrived, ${Math.max(0,left())} left. Check the internet, then the nightly task in Claude.</p>`:''}</div></div>`;
+  if(c.kind==='cover')return`<div class="face"><div class="f-pic"></div><div class="f-t"><h1>${c.t}</h1><p>${c.p}</p>${READY>9&&left()<5?`<p class="low">No new days have arrived, ${Math.max(0,left())} left. Check the internet, then the nightly task in Claude.</p>`:''}</div></div>`;
   if(c.kind==='end')return`<div class="face"><div class="f-pic"></div><div class="f-t"><h1>${c.t}</h1><p>${c.p}</p></div></div>`;
   if(c.kind==='quiz')return`<div class="face ${c.tone}"><div class="pap qz"></div></div>`;
   return`<div class="face ${c.tone}"><div class="lay">${c.lab?'<div class="pap lab"></div>':`<div class="scene" data-d="${c.scene}" data-s="${c.time}"></div>`}<div><h2>${c.t}</h2><p class="say1">${c.p}</p></div></div></div>`};
