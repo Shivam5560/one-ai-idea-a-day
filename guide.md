@@ -31,6 +31,7 @@ Someone who learns on the phone, a few minutes a day. They know the basics of ML
 - If a picture needs an example that was not measured, write "example" on it.
 - For anything newer than two years, look it up on the web. Prefer the paper or the maker's own documentation.
 - Run every code sample before it goes on a card.
+- Nothing in the sheet scrolls sideways: on the phone that swipe turns the Home page. Keep code lines under 38 characters; longer ones wrap.
 
 ## Pictures
 - `pics.name=(st,ctl)=>{...}` fills `st` and returns the run. `states(ctl,names,show,ms)` makes 2 to 4 buttons that name what they show, and walks through them once. Sizes are in `cqw`; content stays above 62cqw, because the buttons stand below it. No text below 13px.

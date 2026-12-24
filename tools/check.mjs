@@ -58,7 +58,9 @@ async function card(page,tag,i,still){
   for(let b=0;b<n;b++){await B.nth(b).click();await page.waitForTimeout(still?40:1300);say(`button ${b+1}`,await page.evaluate(look,i));
     if(!still&&b<n-1)await page.screenshot({path:join(shots,`${pad(i+1)}-${b+1}.png`)})}
   if(await page.locator('#mid').textContent()==='Go deeper'&&await page.locator('#mid').isVisible()){await page.locator('#mid').click();await page.waitForTimeout(still?40:600);
-    (await page.evaluate(()=>{const b=document.querySelector('#deep-b'),o=[];if(b.scrollWidth>b.clientWidth+1)o.push('wider than the sheet');b.querySelectorAll('p,li,td,th,h3').forEach(e=>{if(e.getBoundingClientRect().right>b.getBoundingClientRect().right+1)o.push(`cut off: "${e.textContent.slice(0,40)}"`)});b.querySelectorAll('[data-live]').forEach(e=>{if(!e.childElementCount)o.push(`the chart "${e.dataset.live}" is empty`)});return o})).forEach(m=>bad.add(`${tag}, card ${i+1}, Go deeper: ${m}`));
+    (await page.evaluate(()=>{const b=document.querySelector('#deep-b'),o=[];if(b.scrollWidth>b.clientWidth+1)o.push('wider than the sheet');
+      /* in the tile a sideways swipe turns the Home page */
+      if(document.documentElement.classList.contains('tile'))b.querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&/auto|scroll/.test(getComputedStyle(e).overflowX))o.push(`scrolls sideways, make it narrower: "${e.textContent.trim().slice(0,40)}"`)});b.querySelectorAll('p,li,td,th,h3').forEach(e=>{if(e.getBoundingClientRect().right>b.getBoundingClientRect().right+1)o.push(`cut off: "${e.textContent.slice(0,40)}"`)});b.querySelectorAll('[data-live]').forEach(e=>{if(!e.childElementCount)o.push(`the chart "${e.dataset.live}" is empty`)});return o})).forEach(m=>bad.add(`${tag}, card ${i+1}, Go deeper: ${m}`));
     if(!still)await page.screenshot({path:join(shots,`${pad(i+1)}-deep.png`)});await page.locator('#deep-x').click()}}
 
 let kinds=[],deck={quiz:[]};
