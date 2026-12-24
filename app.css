@@ -1,0 +1,120 @@
+/* The reader and the home screen. Shared looks come from kit.css. */
+html{height:100%}
+[hidden]{display:none!important}
+.pill{min-height:44px}
+
+/* home */
+.h-hero{height:clamp(600px,100svh,820px)}
+.h-hero .in{z-index:2}
+.h-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.h-hero .pill{margin-top:18px;padding-inline:24px;font-size:17px;min-height:50px}
+.h-hero #move{padding-inline:18px;font-size:15px;min-height:44px}
+.h-share{position:absolute;right:0;top:20px}
+.h-grow{position:absolute;left:0;right:0;bottom:18px;z-index:2}
+.h-grow .in{padding:0}
+.h-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px 0;align-items:end}
+.h-grid svg{display:block;width:min(100%,64px);margin-inline:auto;overflow:visible}
+.h-count{display:flex;justify-content:center;margin-top:10px!important;max-width:none!important}.h-next{font-weight:600;font-size:15px;color:var(--grey);padding-right:6px}.nb{white-space:nowrap}.h-count span{padding:6px 18px;border-radius:99px;font-weight:700;color:var(--ink)}
+.h-bud{animation:h-bud 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes h-bud{50%{transform:rotate(5deg) scale(1.06)}}
+.h-days{margin-top:28px;padding:6px 0;color:var(--ink);display:grid;overflow:hidden}
+.h-day{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;min-height:68px;padding:10px 18px 10px 8px;text-align:left;border-top:1px solid var(--line)}
+.h-day:first-child{border-top:0}
+.h-day>b{font-size:20px;text-align:center;font-variant-numeric:tabular-nums;color:var(--grey)}
+.h-day strong{display:block;font-size:17px;line-height:1.25}.h-day small{display:block;font-size:15px;color:var(--grey);line-height:1.35;margin-top:2px}
+button.h-day>b{color:var(--ink)}button.h-day:hover{background:#f6f0e1}button.h-day:focus-visible{outline-color:var(--navy);outline-offset:-3px;box-shadow:none}
+.h-go{padding:7px 16px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px}.h-go.ok{background:#17734d;color:#fff}
+@media(min-width:900px){.h-days{grid-template-columns:repeat(2,minmax(0,1fr))}.h-day:nth-child(2){border-top:0}.h-day:nth-child(even){border-left:1px solid var(--line)}}
+/* chapters open and close, so that a year of days stays short */
+#levels summary{cursor:pointer;list-style:none;position:relative;padding-right:56px}#levels summary::-webkit-details-marker{display:none}
+#levels summary p{font-size:18px;margin-top:10px;max-width:38em}#levels summary::after{content:"";position:absolute;right:10px;top:12px;width:14px;height:14px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .3s}#levels details[open] summary::after{transform:translateY(6px) rotate(225deg)}
+.h-span{display:block;margin-top:8px;font-weight:700;color:var(--hot)}
+#levels .band:not(:has(details[open])){padding-block:30px}
+
+/* reader: a native sideways scroller; the card that leaves stays below the next one, like a stack */
+.r{position:fixed;inset:0;z-index:20;background:#06121f;overflow:hidden}
+.r-track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.r-track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;view-timeline:--sl inline}
+.face{position:relative;height:100%;overflow:hidden auto;background:var(--bg);color:var(--fg);padding:74px 16px 90px;display:grid;align-content:safe center;transform-origin:50% 50%}
+@supports(animation-timeline:view()){.face{animation:r-in linear both,r-stack linear both;animation-timeline:--sl;animation-range:entry 0% entry 100%,exit 0% exit 100%}
+@keyframes r-in{0%,100%{box-shadow:none}12%,90%{box-shadow:-14px 0 40px -6px rgba(3,10,20,.5)}}
+@keyframes r-stack{to{transform:translateX(62%) scale(.9);border-radius:30px;filter:brightness(.62)}}}
+.lay{width:min(1100px,100%);margin-inline:auto;display:grid;gap:18px}
+.lay .scene,.lay .lab{width:min(100%,max(260px,(100dvh - 350px)*1.25));margin-inline:auto}
+.lay .scene .st{font-size:max(13px,3.8cqw)}
+.lay h2{font-size:clamp(30px,8.6vw,46px)}
+.lay .say1{font-size:18px;line-height:1.45;margin-top:8px;font-weight:500;max-width:32em}
+@media(min-width:860px){.face{padding:96px 40px 110px}.lay{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:48px}.lay .scene{width:100%;max-width:calc((100dvh - 230px)*1.25)}.lay .lab{width:100%}.lay .say1{font-size:21px}}
+
+/* bars above and below the cards */
+.r-top{position:absolute;left:12px;right:12px;top:12px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:center;pointer-events:none}
+.r-top>*{pointer-events:auto}
+.r-cap{flex:0 1 620px;display:flex;align-items:center;gap:12px;height:48px;padding:0 18px 0 6px;border-radius:99px;background:rgba(8,20,36,.9);color:#fff;font-weight:600;font-size:14px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.r-x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}.r-x:hover{background:rgba(255,255,255,.14)}
+.r-seg{flex:1;display:flex;gap:3px}.r-seg i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.28);transition:background .3s}.r-seg i.f{background:#ffd257}
+.r-lv{white-space:nowrap}
+.r-nav{position:absolute;left:0;right:0;bottom:16px;z-index:5;display:flex;gap:10px;justify-content:center;pointer-events:none}.r-nav>*{pointer-events:auto}
+.r-nav .pill{min-height:52px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 10px 24px -10px rgba(5,20,35,.6);background:rgba(8,20,36,.94)}
+.r-nav .sq{width:52px;padding:0;display:grid;place-items:center}.r-mid{min-width:168px;font-size:17px}
+.r-nav .r-mid.hot{background:#ffd257;color:var(--ink)}
+.r-move{position:absolute;left:50%;translate:-50% 0;top:70px;z-index:6;font-size:14px}
+
+.rm .face{padding-top:126px}.rm .f-t{padding-top:136px!important}
+/* cover and last card: the picture is the whole card */
+.full .face{padding:0;display:block;align-content:start;background:#58c3c8;color:var(--ink)}
+.full .f-t{position:relative;z-index:2;width:min(1100px,100% - 32px);margin-inline:auto;padding-top:clamp(82px,13vh,130px)}
+.full h1{font-size:clamp(40px,11.5vw,72px)}
+.full .f-t>p{font-size:18px;font-weight:500;margin-top:12px;max-width:25em}
+.f-pic{position:absolute;inset:0}
+
+/* a lab stands on paper */
+.lab{color:var(--ink);padding:14px;display:grid;gap:10px}
+
+/* quiz */
+.qz{width:min(620px,100%);margin-inline:auto;padding:22px;color:var(--ink)}
+.qz h3{font-size:clamp(22px,6vw,28px);margin:6px 0 14px}.qz>small{font-size:15px;font-weight:600;color:var(--grey)}
+.qz-a{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 16px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-weight:600;font-size:17px;line-height:1.3;transition:background .2s,border-color .2s}
+.qz-a:hover{border-color:var(--navy)}.qz-a:focus-visible{outline-color:var(--navy);box-shadow:none}.qz-a.yes{background:#dff3e8;border-color:#17734d}.qz-a.no{background:#fde3da;border-color:#a32209}.qz-a span{margin-left:auto;white-space:nowrap;font-size:15px}
+.qz-w{min-height:4.6em;margin-top:14px;font-size:16px}
+.qz-n{background:var(--ink)}
+
+/* go deeper: a paper sheet from below */
+.dp{width:min(780px,100%);max-width:100%;max-height:min(88dvh,900px);margin:auto auto 0;padding:0;border:0;border-radius:26px 26px 0 0;background:var(--paper);color:var(--ink);overflow:hidden;font-size:16.5px}
+.dp[open]{display:flex;flex-direction:column}
+.dp::backdrop{background:rgba(6,18,31,.6)}
+.dp[open]{transition:transform .45s var(--out);transform:none}@starting-style{.dp[open]{transform:translateY(60%)}}
+@media(min-width:860px){.dp{margin:auto;border-radius:26px}}
+.dp-h{display:flex;align-items:center;gap:12px;padding:16px 12px 10px 22px;border-bottom:1px solid var(--line)}.dp-h h2{font-size:26px;flex:1}
+.dp-x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.dp-x:hover{background:#efe8d8}
+.dp :focus-visible{outline-color:var(--navy);box-shadow:none}
+.dp-b{overflow:hidden auto;padding:18px 22px 28px;overscroll-behavior:contain}
+.dp-b h3{margin:26px 0 6px;font-size:20px}.dp-b h3:first-child{margin-top:0}
+.dp-b p{max-width:40em}.dp-b p+p{margin-top:10px}
+.dp-b ul,.dp-b ol{margin:8px 0;padding-left:1.3em;max-width:40em}.dp-b li{margin:5px 0}
+.dp pre{margin:12px 0;padding:14px 16px;border-radius:12px;background:#0b2239;color:#eaf2fb;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.dp pre i{color:#9fd3c0;font-style:normal}
+.dp code{font:.93em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efe8d8;padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere}.dp pre code{background:none;padding:0;font:inherit;overflow-wrap:normal}
+.dp table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15.5px}.dp th,.dp td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}.dp thead th{border-top:0;font-weight:700}.dp tbody th{font-weight:700}
+.dp .r-num td,.dp .r-num thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.dp .chart{box-shadow:none;padding:4px 0 0;margin:14px 0}.dp .chart table{font-size:15px}
+.dp .take{margin-top:16px;padding:14px 16px;border-radius:12px;background:#ffd257;font-weight:600;max-width:none}
+/* ask Claude */
+.ak{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.ak h3{margin-top:0!important}
+.ak-c{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ak-c .pill{background:#efe8d8;color:var(--ink)}.ak-c .pill:hover{background:#e2d8c2}
+.ak form{display:flex;gap:8px}.ak input{flex:1;min-height:48px;border:1px solid #b9b09c;border-radius:12px;background:#fff;color:var(--ink);font:500 16px Figtree,system-ui,sans-serif;padding:0 14px}
+.ak form .pill{min-height:48px}
+.ak-o{white-space:pre-wrap;margin-top:14px;max-width:40em;min-height:1.5em}
+@media(prefers-reduced-motion:reduce){html:not(.move) .dp[open]{transform:none}}
+
+/* the tile on the phone: the same stack, standing up. The next card slides over the one before it */
+.full-link{display:none}.full-link a{color:inherit;font-weight:700}
+.low{padding:12px 16px;border-radius:14px;background:var(--paper);font-size:15px!important}
+.tile .full-link{display:block;margin-top:12px}
+.tile .r-track{display:block;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.tile .slide{view-timeline:--sl block}
+@supports(animation-timeline:view()){.tile .face{animation-name:t-in,t-stack}
+@keyframes t-in{0%,100%{box-shadow:none}12%,90%{box-shadow:0 -14px 40px -6px rgba(3,10,20,.5)}}
+@keyframes t-stack{to{transform:translateY(62%) scale(.9);border-radius:30px;filter:brightness(.62)}}}
+.tile .r-nav .sq svg{rotate:90deg}

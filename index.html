@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One AI idea a day</title>
+<meta name="claude:search" content="Swipe course on AI, NLP and large language models: a year of days from starter to advanced, one topic a day as a stack of full-screen illustrated cards. Each card has a drawn picture to press, one plain line, and a sheet with the maths and code behind it. Day 1 explains encoding, tokens, embeddings, and encoder against decoder, with a live tokenizer. Saves progress; works like a flashcard or story-style learning app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="home">
+<header class="hero h-hero" id="hero">
+  <div class="in"><div class="h-share"><claude-share></claude-share></div>
+    <h1>One AI idea a day</h1><p>From single words to whole AI systems. One stack of cards each day.</p>
+    <div class="h-top"><button class="pill" id="start">Start day 1</button><button class="pill" id="move" hidden></button></div></div>
+  <div class="h-grow"><div class="in"><div class="h-grid" id="grid" role="img"></div><p class="h-count"><span class="pap" id="count"></span></p></div></div>
+</header>
+<main id="levels"></main>
+<footer class="last" id="last"><div class="in"><h2>Swipe, press, go deeper</h2>Swipe for the next idea. Press the pictures. “Go deeper” holds the maths and the code.<p class="full-link"><a href="https://claude.ai/artifact/TLKELN6qhS4jR11JvxGN1W">Open the full course in Claude</a></p></div></footer>
+</div>
+
+<div class="r" id="reader" hidden>
+  <div class="r-track" id="track" tabindex="-1"></div>
+  <div class="r-top"><div class="r-cap"><button class="r-x" id="close" aria-label="Back to all days"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="r-seg" id="seg" aria-hidden="true"></div><span class="r-lv" id="where" role="status"></span></div></div>
+  <button class="pill r-move" id="move2" hidden></button>
+  <nav class="r-nav" aria-label="Cards"><button class="pill sq" id="prev" aria-label="Previous card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pill r-mid" id="mid"></button><button class="pill sq" id="next" aria-label="Next card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></nav>
+</div>
+
+<dialog class="dp" id="deep" aria-labelledby="deep-t">
+  <div class="dp-h"><h2 id="deep-t"></h2><button class="dp-x" id="deep-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dp-b" id="deep-b"><div id="deep-c"></div>
+    <section class="ak" id="ask" hidden><h3>Still not clear? Ask Claude</h3><div class="ak-c" id="ask-c"></div><form id="ask-f"><input id="ask-i" aria-label="Your question" placeholder="Your own question" maxlength="400" autocomplete="off"><button class="pill">Ask</button></form><p class="ak-o" id="ask-o" aria-live="polite"></p></section></div>
+</dialog>
+
+<script src="kit.js"></script>
+<script src="worlds.js"></script>
+<script src="charts.js"></script>
+<script src="course.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

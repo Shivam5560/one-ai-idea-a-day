@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Living pictures explainer starter</title>
+<meta name="claude:search" content="Illustrated explainer: how an AI looks things up before it answers (retrieval-augmented generation, RAG), and the starter page for explainers in the Living pictures design. A train carries a question to a library and on to a writer; below it stand the three steps, a control to try, three common faults and one question to check yourself. The handbook in it is a sample.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* hero: a line with three stops; the train carries the question, then the pages, then the answer */
+.x-line{position:absolute;inset:0;pointer-events:none;--e:clamp(62px,9vw,128px)}
+.x-rail{position:absolute;left:0;right:0;bottom:17%;height:12px;border-top:4px solid #0d4148;background:repeating-linear-gradient(90deg,#0d4148 0 9px,transparent 9px 26px)}
+.x-stop{position:absolute;bottom:calc(17% + 12px);width:clamp(86px,14vw,190px);translate:-50% 0}.x-stop svg{display:block;width:100%;overflow:visible}
+.x-stop b{position:absolute;left:50%;top:calc(100% + 16px);translate:-50% 0;color:#fff;font-size:16px}
+.x-train{position:absolute;bottom:calc(17% + 10px);display:flex;align-items:flex-end;gap:3px;translate:calc(-100% + var(--e)/2) 0;transition:left 2.2s cubic-bezier(.5,0,.3,1)}
+.x-train svg{display:block;width:100%;overflow:visible}.x-eng{width:var(--e)}.x-car{width:calc(var(--e)*.62);transition:opacity .2s,transform .6s var(--spring)}
+.x-car.off{opacity:0;transform:translateY(-40px) scale(.5)}.x-eng .x-tick{opacity:0;transition:opacity .2s}.x-train.done .x-tick{opacity:1}.x-train.done .x-ask{opacity:0}
+.deck{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;z-index:3}.deck .pill{margin:0;min-height:44px}
+.say{padding:9px 20px;border-radius:99px;font-weight:700}
+@media(max-width:640px){.x-rail{bottom:20.5%}.x-stop{bottom:calc(20.5% + 12px)}.x-train{bottom:calc(20.5% + 10px)}.x-stop b{font-size:14px;top:calc(100% + 13px)}}
+@media(max-width:640px){.last{height:380px}}
+/* the three steps */
+.x-page{left:17cqw;right:17cqw;top:5cqw;display:grid;gap:0;transition:gap .7s var(--spring)}
+.x-bit{background:var(--paper);padding:2.6cqw 4cqw;display:grid;gap:1.6cqw;font-weight:700;border-left:1.4cqw solid var(--paper);transition:.6s var(--spring);transition-property:border-radius,border-color,transform,box-shadow}
+.x-bit:first-child{border-radius:14px 14px 0 0}.x-bit:last-child{border-radius:0 0 14px 14px}
+.x-page.cut{gap:2.8cqw}.x-page.cut .x-bit{border-radius:10px;border-color:var(--c);box-shadow:0 10px 22px -10px rgba(5,20,35,.5)}.x-page.cut .x-bit:nth-child(2){transform:translateX(3cqw)}
+.x-map{left:7cqw;right:7cqw;top:5cqw;height:57cqw;overflow:hidden}.x-map svg{display:block;width:100%;height:100%}
+.x-map .d{fill:#cfc8b7;transition:fill .3s,r .4s var(--spring)}.x-map .d.lit{fill:#2a5296;r:2.3px}.x-map text{font:600 4.3px Figtree,sans-serif;fill:#5b6577}.x-map .me{fill:#0b2239;font-weight:700}
+.x-map .th{stroke:#2a5296;stroke-width:.6;opacity:0;transition:opacity .3s}.x-map .th.lit{opacity:1}.x-map .you{transition:transform .9s var(--spring)}
+.x-src{top:5cqw;width:26.6cqw;padding:2cqw 2.4cqw;display:grid;gap:1.4cqw;justify-items:start;font-weight:700;transition:transform .5s var(--spring)}.x-src.up{transform:translateY(2cqw)}
+.x-num{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:6px;background:#e6eefb;color:#1d4fa3;font-weight:700;font-size:.88em;line-height:1;margin-left:.3em}
+.x-out{left:7cqw;right:7cqw;top:31cqw;min-height:29cqw;padding:3.6cqw 5cqw;font-weight:600;font-size:1.12em;line-height:1.75}
+/* try it */
+.x-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.x-pick .pill{min-height:44px;min-width:58px}
+.x-lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}.x-lab .pap{padding:22px 24px;color:var(--ink)}.x-lab h3{font-size:22px}
+.x-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(5px,.9vw,12px);margin-top:20px}.x-grid i{aspect-ratio:4/5;border-radius:6px;background:#ece6d8;transition:background .3s,transform .5s var(--spring)}
+.x-grid .r{background:#8d97a3;transform:translateY(-4px)}.x-grid .r.u{background:#2a5296}
+.x-facts{list-style:none;margin:14px 0 0;padding:0;font-weight:600}.x-facts li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-height:46px}.x-facts .no{color:var(--grey)}
+.x-v{display:inline-block;margin-top:12px;padding:4px 14px;border-radius:99px;color:#fff;font-weight:700}
+@media(max-width:820px){.x-lab{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.x-lab .pap{padding:18px 16px}}
+/* faults */
+.x-two{top:18.5cqw;display:grid;grid-template-columns:1fr 1fr;gap:4cqw;left:7cqw;right:7cqw}.x-two .pap{padding:2.4cqw 3.4cqw;font-weight:600;line-height:1.3;transition:opacity .4s,transform .6s var(--spring)}.x-two b{display:block;font:800 1.55em/1.25 Gabarito,sans-serif}
+.x-two .away{opacity:.45;transform:scale(.94)}
+.x-one{grid-template-columns:1fr}.x-ans{left:7cqw;right:7cqw;top:46cqw;min-height:14.5cqw;padding:2cqw 4cqw;display:flex;align-items:center;gap:2.6cqw;font-weight:700;line-height:1.25}
+.x-ans>span:first-child{display:flex}.x-ans small{display:block;font-weight:500;color:var(--grey);font-size:max(12px,.92em)}
+/* check yourself */
+.scene.x-quiz{aspect-ratio:auto;height:430px;margin-top:30px}.x-quiz .st{display:grid;place-items:center;font-size:17px;padding:20px}.x-quiz .st>*{position:relative}
+.x-card{width:min(600px,100%);padding:20px 22px;font-weight:600}.x-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 16px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;transition:background .2s,border-color .2s}
+.x-row:hover{border-color:var(--navy)}.x-row:focus-visible{outline-color:var(--navy);box-shadow:none}.x-row.yes{background:#dff3e8;border-color:#17734d}.x-row.no{background:#fde3da;border-color:#a32209}.x-row span{margin-left:auto;font-weight:700}
+.x-why{min-height:3em;margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- 1. HERO: the whole answer to "how does it work?" as the title, and the whole mechanism as one picture -->
+<header class="hero" id="hero">
+  <div class="in"><h1>It looks first, then answers</h1><p>An AI with a library reads your pages before it writes. Send a question down the line.</p><button class="pill" id="move" hidden></button></div>
+  <div class="x-line" id="line"></div>
+  <div class="deck live"><span class="pap say" id="say" role="status"></span><button class="pill" id="send">Send a question</button></div>
+</header>
+
+<main>
+<!-- 2. STEPS: one picture for each step, in the order they happen -->
+<section class="band ask"><div class="in">
+  <h2>Three steps before the answer</h2><p class="tap">Press the buttons in the pictures.</p>
+  <div class="cards">
+    <article class="card"><div class="scene" data-d="cut" data-s="noon"></div><h3>1. Cut the pages</h3><p>Each page becomes short pieces, one thought in each.</p></article>
+    <article class="card"><div class="scene" data-d="find" data-s="noon"></div><h3>2. Find by meaning</h3><p>“Holiday” lands beside “leave”, though the words differ.</p></article>
+    <article class="card"><div class="scene" data-d="write" data-s="noon"></div><h3>3. Write from the pieces</h3><p>Every sentence points to the piece it came from.</p></article>
+  </div>
+</div></section>
+
+<!-- 3. TRY IT: one control that the reader changes, and what it does to the result -->
+<section class="band make"><div class="in">
+  <h2>Read enough, not everything</h2><p>Too few pieces miss a fact. Too many cost time and money.</p><p class="tap">Press how many pieces it may read.</p>
+  <div class="x-pick" id="pick" role="group" aria-label="Pieces to read"></div>
+  <div class="x-lab"><div class="pap"><h3 id="cnt"></h3><p class="key"><span><i style="background:#2a5296"></i>Useful</span><span><i style="background:#8d97a3"></i>Not useful</span><span><i style="background:#ece6d8"></i>Not read</span></p><div class="x-grid" id="grid" aria-hidden="true"></div></div>
+  <div class="pap" aria-live="polite"><h3>How does leave work here?</h3><span class="x-v" id="verdict"></span><ul class="x-facts" id="facts"></ul></div></div>
+</div></section>
+
+<!-- 4. FAULTS: what goes wrong, and the cure, on two buttons -->
+<section class="band chg"><div class="in">
+  <h2>When it is wrong, look here</h2><p class="tap">Press the fault, then the cure.</p>
+  <div class="cards">
+    <article class="card"><div class="scene" data-d="old" data-s="dusk"></div><h3>The copy is old</h3><p>The page changed, but the library still holds the old one.</p></article>
+    <article class="card"><div class="scene" data-d="split" data-s="dusk"></div><h3>Cut in the wrong place</h3><p>A rule and its exception end up in two pieces.</p></article>
+    <article class="card"><div class="scene" data-d="none" data-s="dusk"></div><h3>There is no page</h3><p>Without a source, it must say so and not guess.</p></article>
+  </div>
+</div></section>
+
+<!-- 5. CHECK: one question, aimed at the most common wrong idea -->
+<section class="band cc"><div class="in">
+  <h2>Check yourself</h2><p class="tap">Press an answer.</p>
+  <div class="scene x-quiz" data-d="quiz" data-s="night"></div>
+</div></section>
+</main>
+<!-- 6. The one sentence to remember -->
+<footer class="last" id="last"><div class="in"><h2>Good pages, good answers</h2>It is only as right as the pages it finds. The handbook here is a sample.</div></footer>
+
+<script src="kit.js"></script>
+<script src="worlds.js"></script>
+<script>
+{
+/* the world of this page: another one is one word away, see worlds.js */
+const world=WORLD.railway;
+
+/* hero */
+const hero=$('#hero'),line=$('#line'),say=$('#say'),send=$('#send');
+hero.insertAdjacentHTML('afterbegin',land('noon',{w:1440,h:720,seed:4,hy:.6,sun:[1010,190,62],...world,train:false,near:(c,w,h)=>`<path fill="${c.m}" d="M0 ${h}V${h*.73}Q${w*.25} ${h*.69} ${w*.5} ${h*.72}T${w} ${h*.7}V${h}Z"/><path fill="${c.n}" d="M0 ${h}V${h*.78}Q${w*.3} ${h*.76} ${w*.55} ${h*.785}T${w} ${h*.77}V${h}Z"/>`}));
+const STOPS=[[15,'You'],[49,'Library'],[83,'Writer']];
+const house=[
+ `<path d="M22 100V44h76v56z" fill="#fffdf7"/><path d="M74 44h24v56H74z" fill="#d9d3c4"/><path d="M12 48L60 12l48 36z" fill="#1b3663"/><path d="M50 66h20v34H50z" fill="#1b3663"/><path d="M30 56h14v14H30zM78 56h14v14H78z" fill="#ffd257"/>`,
+ `<path d="M6 100V46h108v54z" fill="#fffdf7"/><path d="M0 46L60 10l60 36z" fill="#d9d3c4"/><path d="M12 46h96v8H12z" fill="#1b3663"/><path d="M16 58h9v36h-9zM36 58h9v36h-9zM75 58h9v36h-9zM95 58h9v36h-9z" fill="#d9d3c4"/><path d="M50 64h20v36H50z" fill="#1b3663"/><path d="M4 94h112v6H4z" fill="#d9d3c4"/><path d="M50 26c4-2 8-1 10 1 2-2 6-3 10-1v11c-4-2-8-1-10 1-2-2-6-3-10-1z" fill="#1b3663"/>`,
+ `<path d="M16 100V40h88v60z" fill="#fffdf7"/><path d="M80 40h24v60H80z" fill="#d9d3c4"/><path d="M10 34h100v9H10z" fill="#1b3663"/><path d="M28 54h36v20H28z" fill="#ffd257"/><path d="M28 63h36M46 54v20" stroke="#fffdf7" stroke-width="3"/><path d="M74 66h18v34H74z" fill="#1b3663"/><path d="M52 34l5-26h12l5 26z" fill="#b8862d"/><path d="M57 8l6-16 6 16z" fill="#1b3663"/>`];
+const wheel=(...x)=>x.map(v=>`<circle cx="${v}" cy="58" r="7" fill="#0b2239"/><circle cx="${v}" cy="58" r="2.5" fill="#d9d3c4"/>`).join('');
+const car=`<svg viewBox="0 0 62 66" aria-hidden="true"><path d="M13 36V8h26l10 9v19z" fill="#fff"/><path d="M39 8l10 9H39z" fill="#cfd6dd"/><path d="M20 18h13M20 25h22M20 32h22" stroke="#2a5296" stroke-width="3"/><path d="M2 34h58v18H2z" fill="#1b3663"/><path d="M2 34h58v5H2z" fill="#2a5296"/>${wheel(16,46)}</svg>`;
+line.innerHTML=`${STOPS.map((s,i)=>`<div class="x-stop" style="left:${s[0]}%"><svg viewBox="0 0 120 100" aria-hidden="true">${house[i]}</svg><b>${s[1]}</b></div>`).join('')}<div class="x-rail"></div><div class="x-train"><div class="x-car">${car}</div><div class="x-car">${car}</div><div class="x-car">${car}</div><div class="x-eng"><svg viewBox="0 0 100 74" aria-hidden="true" style="margin-bottom:-1%"><path d="M4 60V16h34v44z" fill="#ffd257"/><path d="M36 60V32h48q12 0 12 14v14z" fill="#ffd257"/><path d="M0 10h42v8H0z" fill="#0b2239"/><path d="M74 32V14h12v18z" fill="#0b2239"/><path d="M4 50h92v10H4z" fill="#0b2239"/><path d="M11 24h20v16H11z" fill="#fffdf7"/><circle cx="58" cy="26" r="17" fill="#fffdf7" stroke="#0b2239" stroke-width="3"/><text class="x-ask" x="58" y="34" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="24" fill="#d63c1a">?</text><path class="x-tick" d="M50 26l6 6 11-12" fill="none" stroke="#17734d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 8)">${wheel(18,52,80)}</g></svg></div></div>`;
+const tr=$('.x-train',line),cars=$$('.x-car',tr),Q=[['How many days of leave?','30 days, see page 4'],['Who pays for the train?','The firm does, see page 7'],['Can I work from home?','Two days a week, see page 2']];let turn=0;
+const at=i=>tr.style.left=STOPS[i][0]+'%';
+const ride=runner(async s=>{const q=Q[turn++%Q.length];tr.style.transition='none';tr.classList.remove('done');cars.forEach(c=>c.classList.add('off'));at(0);say.textContent=q[0];void tr.offsetWidth;tr.style.transition='';await s.w(1300);
+  at(1);await s.w(2300);for(const c of[cars[2],cars[1],cars[0]]){c.classList.remove('off');await s.w(260)}say.textContent='3 pages on board';await s.w(1100);
+  at(2);await s.w(2300);tr.classList.add('done');say.textContent=q[1]});
+send.onclick=()=>ride();ride();
+
+/* the three steps. A picture with states: show(i) draws one, the run walks through them once, the last one stays */
+const states=(ctl,names,show,ms=1700)=>{let user=false;const ui=btns(ctl,names,i=>{user=true;show(i)}),end=names.length-1;ui.show(end);show(end);
+  return runner(async s=>{if(RM.matches)return;for(let i=0;i<=end;i++){if(user)return;ui.show(i);show(i);await s.w(ms)}})};
+D.cut=(st,ctl)=>{
+  st.innerHTML=`<div class="x-page">${[['Leave','#2a5296',[96,70]],['Travel','#d63c1a',[88,94]],['Laptops','#1f8a70',[92,58]]].map(([n,c,w])=>`<div class="x-bit" style="--c:${c}">${n}${w.map(bar).join('')}</div>`).join('')}</div>`;
+  return states(ctl,['One page','Three pieces'],i=>$('.x-page',st).classList.toggle('cut',i===1))};
+D.find=(st,ctl)=>{
+  /* the nearest three are calculated from the places of the dots */
+  const C=[['Leave',21,23],['Travel',64,22],['Laptops',44,46]],P=C.flatMap(([,x,y],k)=>range(6).map(i=>[x+17*(rnd(i,k+2)-.5),y+13*(rnd(i,k+7)-.5)])),A=[['Train',56,27],['Screen',53,43],['Holiday',27,24]];
+  st.innerHTML=`<div class="pap x-map"><svg viewBox="0 0 86 57" aria-hidden="true">${range(3).map(()=>'<path class="th"/>').join('')}${P.map(p=>`<circle class="d" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.5"/>`).join('')}<text x="4" y="8">Leave</text><text x="82" y="8" text-anchor="end">Travel</text><text x="27" y="54" text-anchor="end">Laptops</text><g class="you"><circle r="2.6" fill="#e8431f"/><text class="me" x="4.4" y="1.6"></text></g></svg></div>`;
+  const d=$$('.d',st),th=$$('.th',st),you=$('.you',st),me=$('.me',st);
+  return states(ctl,A.map(a=>a[0]),i=>{const[n,x,y]=A[i],near=range(P.length).sort((a,b)=>Math.hypot(P[a][0]-x,P[a][1]-y)-Math.hypot(P[b][0]-x,P[b][1]-y)).slice(0,3);
+    me.textContent=n;you.style.transform=`translate(${x}px,${y}px)`;d.forEach((e,j)=>e.classList.toggle('lit',near.includes(j)));th.forEach((e,j)=>{e.setAttribute('d',`M${x} ${y}L${P[near[j]].join(' ')}`);e.classList.add('lit')})})};
+D.write=(st,ctl)=>{
+  const T=['You have 30 days a year','Five of them can move to next year','Ask two weeks before'];
+  st.innerHTML=`${range(3).map(i=>`<div class="pap x-src" style="left:${7+i*29.7}cqw"><span class="x-num" style="margin:0">${i+1}</span>${bar(100)}${bar(72)}</div>`).join('')}<div class="pap x-out"></div>`;
+  const src=$$('.x-src',st),out=$('.x-out',st),num=i=>`<span class="x-num">${i+1}</span>. `;
+  const run=runner(async s=>{out.innerHTML='';for(const i of range(3)){src.forEach((e,j)=>e.classList.toggle('up',i===j));const n=document.createElement('span');n.className='car';out.append(n);await type(s,n,T[i],26);n.className='';n.insertAdjacentHTML('beforeend',num(i));await s.w(450)}src.forEach(e=>e.classList.remove('up'))});
+  out.innerHTML=T.map((t,i)=>t+num(i)).join('');btns(ctl,['Write it again'],()=>run(),false);return run};
+
+/* try it: 20 pieces, the closest first. The facts stand in pieces 1, 2 and 6; all else is counted from that */
+const FACT=[[1,'30 days a year'],[2,'Five can move to next year'],[6,'Ask two weeks before']],ALL=20,N=[1,3,8,20];
+$('#grid').innerHTML=range(ALL).map(i=>`<i class="${FACT.some(f=>f[0]===i+1)?'u':''}"></i>`).join('');
+const pickUi=btns($('#pick'),N,i=>dose(i)),dose=i=>{const n=N[i],got=FACT.filter(f=>f[0]<=n).length,full=got===FACT.length,much=n>FACT.length*4;
+  $$('#grid i').forEach((e,j)=>e.classList.toggle('r',j<n));$('#cnt').textContent=`${n} read, ${got} useful`;
+  const v=$('#verdict');v.textContent=!full?`Misses ${FACT.length-got} of ${FACT.length} facts`:much?'Complete, but slow':'Complete';v.style.background=!full?'#a32209':much?'#8a5d05':'#17734d';
+  $('#facts').innerHTML=FACT.map(f=>f[0]<=n?`<li><span style="color:#17734d;display:flex">${ic('tick')}</span>${f[1]}</li>`:`<li class="no">${ic('hand')}Not found</li>`).join('')};
+pickUi.show(1);dose(1);
+
+/* faults */
+const answer=(st,ok,t,small)=>{const a=$('.x-ans',st);a.innerHTML=`<span style="color:${ok?'#17734d':'#a32209'}">${ic(ok?'tick':'hand')}</span><span>${t}<small>${small}</small></span>`;a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop')};
+const ask=t=>`<div class="q pap">${t}</div>`,res='<div class="pap x-ans"></div>';
+D.old=(st,ctl)=>{
+  st.innerHTML=`${ask('How many days of leave?')}<div class="x-two"><div class="pap">Handbook<b>30 days</b></div><div class="pap">Library copy<b></b></div></div>${res}`;const b=$$('.x-two b',st)[1];
+  return states(ctl,['Old copy','Read it in'],i=>{b.textContent=i?'30 days':'25 days';b.style.color=i?'':'#a32209';if(i)go(b,[{transform:'rotateX(-90deg)'},{transform:'scale(1.3)'},{transform:'none'}],{duration:500});answer(st,i,i?'30 days':'25 days',i?'Same as the page':'Right last year, wrong today')},2300)};
+D.split=(st,ctl)=>{
+  st.innerHTML=`${ask('I started in May. My leave?')}<div class="x-two"></div>${res}`;const w=$('.x-two',st);
+  return states(ctl,['Two pieces','One piece'],i=>{w.classList.toggle('x-one',!!i);w.innerHTML=i?'<div class="pap hop">Leave is 30 days. In the first year it is 20.<br><b style="font-size:1.1em">Found, whole</b></div>':'<div class="pap">Leave is 30 days.<b style="font-size:1.1em">Found</b></div><div class="pap away">In the first year it is 20.<b style="font-size:1.1em">Missed</b></div>';answer(st,i,i?'20 days in your first year':'30 days',i?'The rule and its exception':'The exception is lost')},2300)};
+D.none=(st,ctl)=>{
+  st.innerHTML=`${ask('Can I bring my dog?')}<div class="x-two x-one"><div class="pap">Library<b>0 pages found</b></div></div>${res}`;
+  return states(ctl,['It guesses','It says so'],i=>answer(st,i,i?'The handbook does not say':'Yes, on Fridays',i?'Ask the office':'No page says this'),2300)};
+
+/* check yourself: [answer, right?, why] */
+D.quiz=(st,ctl)=>{
+  const A=[['Train the AI again',0,'No training is needed. It reads the page when you ask.'],['Read the page in again',1,'Yes. The library needs the new copy, and nothing else.'],['Ask the question again',0,'It would find the same old copy.']];
+  st.innerHTML=`<div class="pap x-card"><h3>The handbook changed today. What must happen before the answer is right?</h3>${A.map(a=>`<button class="x-row">${a[0]}<span></span></button>`).join('')}<p class="x-why" role="status"></p></div>`;ctl.remove();
+  $$('.x-row',st).forEach((b,i)=>b.onclick=()=>{b.classList.add(A[i][1]?'yes':'no');$('span',b).textContent=A[i][1]?'Right':'Not this';$('.x-why',st).textContent=A[i][2]})};
+
+mount({all:world,quiz:{w:1240,h:430,sun:[980,170,46]}});
+$('#last').insertAdjacentHTML('afterbegin',land('morning',{w:1440,h:340,seed:9,sun:[1090,130,46],...world}));
+}
+</script>
+</body>
+</html>

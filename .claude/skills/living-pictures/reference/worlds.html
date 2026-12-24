@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seven worlds to choose from</title>
+<meta name="claude:search" content="Gallery of the seven ready-made backgrounds of the Living pictures design: harbour, islands, railway, observatory, city, fields and bridge, each at four times of day.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<style>.w-pick{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding-inline:12px}.w-pick .pill{margin:0;min-height:44px}#hero .land{transition:opacity .3s}</style>
+</head>
+<body>
+<header class="hero live" id="hero"><div class="in"><h1>Seven worlds to choose from</h1><p id="w-for"></p><button class="pill" id="move" hidden></button></div><div class="w-pick" id="w-pick"></div></header>
+<main><section class="band make"><div class="in"><h2>Each has four times of day</h2><p class="tap">Press a time in a picture.</p><div class="cards" id="w-cards"></div></div></section></main>
+<script src="../kit.js"></script>
+<script src="../worlds.js"></script>
+<script>
+{
+const FOR={harbour:'For a release, a launch or a delivery.',islands:'For things that must stay apart: isolation, options, regions.',railway:'For steps in a row: a pipeline, a queue, an explainer.',observatory:'For looking closely: monitoring, quality, search.',city:'For many people: users, business, money.',fields:'For things that grow: learning, training, long plans.',bridge:'For moving across: migration, integration, handover.'};
+const names=Object.keys(WORLD),cap=n=>n[0].toUpperCase()+n.slice(1),T=['morning','noon','dusk','night'];
+const show=i=>{$('#hero .land')?.remove();$('#hero').insertAdjacentHTML('afterbegin',land('morning',{w:1440,h:720,seed:4,sun:[900,300,74],from:.4,...WORLD[names[i]]}));$('#w-for').textContent=FOR[names[i]]};
+const ui=btns($('#w-pick'),names.map(cap),show);ui.show(2);show(2);
+$('#w-cards').innerHTML=names.map((n,i)=>`<article class="card"><div class="scene" data-d="${n}" data-s="${T[i%4]}"></div><h3>${cap(n)}</h3><p>${FOR[n]}</p></article>`).join('');
+names.forEach((n,i)=>D[n]=(st,ctl,sc)=>{const u=btns(ctl,T.map(cap),j=>{$('.land',sc).outerHTML=land(T[j],{seed:i+1,...WORLD[n]})});u.show(i%4);$$('.pill',ctl).forEach(b=>b.style.paddingInline='11px')});
+mount(WORLD);
+}
+</script>
+</body>
+</html>

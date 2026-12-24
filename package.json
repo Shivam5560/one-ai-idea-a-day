@@ -1,0 +1,1 @@
+{"name":"one-ai-idea-a-day","private":true,"type":"module","scripts":{"check":"node tools/check.mjs"},"devDependencies":{"playwright-core":"1.56.1"}}
