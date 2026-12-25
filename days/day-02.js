@@ -136,7 +136,8 @@ train({"rain": 5, "train": 4,
  {lv:'Starter',tone:'ask',lab:'own',t:'Build your own',p:'Type words that look alike, then glue. This one is real.',deep:`
   <h3>What you see</h3><p>The page counts all pairs in your text and glues the top one. The new piece is yellow. It stops when no pair comes twice.</p>
   <h3>Try these</h3><ul><li><b>play player played playing</b>: “play” becomes one piece after three rules.</li><li><b>One word only</b>: almost nothing happens, because nothing repeats.</li><li><b>A line in your own language</b>: it works with any signs.</li></ul>
-  <h3>The same with a real library</h3><pre><code>from tokenizers import (Tokenizer,
+  <h3>The same with a real library</h3><pre><code><i># pip install "tokenizers&lt;1"</i>
+from tokenizers import (Tokenizer,
     models, trainers, pre_tokenizers)
 
 tok = Tokenizer(models.BPE())
@@ -163,7 +164,8 @@ tok.encode("the weather").tokens
 
  {lv:'Intermediate',tone:'make',time:'morning',scene:'walls',t:'Walls go up first',p:'Before any gluing, a fixed rule splits the text into boxes.',deep:`
   <h3>Why walls?</h3><p>Without them, “day.” and “day,” and “day!” could each become a piece of their own. That wastes places in the dictionary. So a pattern first separates words, numbers and signs. This step is called pre-tokenization.</p>
-  <h3>See the walls of GPT-2</h3><pre><code>from tokenizers import pre_tokenizers
+  <h3>See the walls of GPT-2</h3><pre><code><i># pip install "tokenizers&lt;1"</i>
+from tokenizers import pre_tokenizers
 
 p = pre_tokenizers.ByteLevel(
     add_prefix_space=False)

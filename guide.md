@@ -30,14 +30,14 @@ Someone who learns on the phone, a few minutes a day. They know the basics of ML
 - Measure or look up every number. Run the real model or library where that is possible on a small CPU (GPT-2, BERT, small embedding models, tokenizers, spaCy, scikit-learn, faiss). Never invent a number.
 - If a picture needs an example that was not measured, write "example" on it.
 - For anything newer than two years, look it up on the web. Prefer the paper or the maker's own documentation.
-- Run every code sample before it goes on a card.
+- Run every code sample before it goes on a card. Use the newest version of its library. If it only runs with an older one, the first line says so: `# pip install "name<2"`.
 - Nothing in the sheet scrolls sideways: on the phone that swipe turns the Home page. Keep code lines under 38 characters; longer ones wrap.
 
 ## Pictures
 - `pics.name=(st,ctl)=>{...}` fills `st` and returns the run. `states(ctl,names,show,ms)` makes 2 to 4 buttons that name what they show, and walks through them once. Sizes are in `cqw`; content stays above 62cqw, because the buttons stand below it. No text below 13px.
 - Show the mechanism: things move, open, fill, split, join. Use a new kind of picture on most cards. Do not repeat one from the last 7 days.
 - Pop (`#e8431f`) marks the one thing to look at. Colours come from `kit.css`, and `SERIES` in `charts.js`.
-- Give the CSS classes of a day a prefix of its own: `d02-` for day 2, `d117-` for day 117. This is also for the small ones inside a picture: short names such as `in`, `q`, `no`, `up`, `row` and `hot` already have a look in the shared styles, and the check does not see such a clash.
+- Give the CSS classes of a day a prefix of its own: `d02-` for day 2, `d117-` for day 117. This is also for the small ones inside a picture: short names such as `in`, `q`, `r`, `no`, `up`, `row` and `hot` already have a look in the shared styles, and the check does not see such a clash.
 - The font of the check in the cloud can be a little wider than on a Mac. Leave some room at the end of each line that may not wrap.
 - `lineChart`, `rankChart` and `pairChart` from `charts.js` work in the sheet: `<div data-live="name"></div>` calls `pics.name(el)`.
 - The scenery is `WORLD.fields` on every day; `pic()` in `app.js` draws it.
