@@ -23,7 +23,7 @@ Nobody watches this run. Ask nothing. Work on `main` only.
    1. Research and measure first. Then write `days/day-NN.js` as `guide.md` says.
    2. `node tools/check.mjs NN`. Correct every fault and run it again.
    3. Look at `shots/day-NN.png` and at the single pictures in `shots/day-NN/`. The check cannot see whether a picture explains the idea, looks good, or shows something wrong. Improve what you would not show to a learner.
-   4. Read the day once more as the reader. Check each fact and number against its source, and each quiz answer.
+   4. Read the day once more as the reader. Check each fact and number against its source, and each quiz answer. The check lists the topic of every day that the text names (`refers to`): is it the right one? Line numbers in `course.js` are not day numbers.
    5. `node tools/check.mjs NN --publish`. It opens the day only if there is no fault.
    6. Commit `days/day-NN.js`, `course.js`, `covered.md` and `feed.json` with the message `Day NN: <title>`, and push to `main`. Start the second day only after the first is pushed.
 5. If a day still has faults after 5 rounds, do not publish it, do not push it, and stop. The next night starts it again. Never change `tools/check.mjs`, `app.js`, `app.css` or the kit files to get a day through.

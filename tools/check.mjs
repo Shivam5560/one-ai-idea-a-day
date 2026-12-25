@@ -89,7 +89,12 @@ try{
   await p.setContent(`<body style="margin:8px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;background:#444;font:12px sans-serif;color:#fff">${files.map(f=>`<div>${f.slice(0,-4)}<img style="width:100%;display:block" src="data:image/png;base64,${rd(join(shots,f)).toString('base64')}"></div>`).join('')}`);
   await p.screenshot({path:at(`shots/day-${pad(N)}.png`),fullPage:true});
 }catch(e){bad.add('stopped: '+e.message.split('\n')[0])}
-await browser.close();server.close();
+// everything is tested by now; closing the browser can hang, so it gets five seconds
+await Promise.race([browser.close(),new Promise(r=>setTimeout(r,5e3))]);server.close();
+// a wrong "day 55" is easy to write: the topic of each day that the text names stands here
+const REF=[...new Set([...rd(at(`days/day-${pad(N)}.js`),'utf8').matchAll(/\bdays? (\d+)(?:(?: and| to|,) (\d+))?/gi)].flatMap(m=>[+m[1],+m[2]||0]).filter(n=>n&&n!==N))].sort((a,b)=>a-b);
+if(/\b(TODO|XXX)\b|(?<!\w)\(X\)|<p>x<\/p>|<i># x<\/i>/.test(rd(at(`days/day-${pad(N)}.js`),'utf8')))bad.add('a placeholder is left in the text (TODO, XXX, (X) or a lone x)');
+if(REF.length)console.log('refers to '+REF.map(n=>`day ${n} (${COURSE[n-1]?.t||'NO SUCH DAY'})`).join(', '));
 note.forEach(m=>console.log('note  '+m));bad.forEach(m=>console.log('FAULT '+m));
 if(bad.size){console.log(`\nDay ${N}: ${bad.size} faults. Nothing was published.`);process.exit(1)}
 console.log(`Day ${N}: no faults. Now look at shots/day-${pad(N)}.png, and at shots/day-${pad(N)}/ for single cards.`);
@@ -98,3 +103,4 @@ if(publish){
   const c=at('covered.md'),old=existsSync(c)?rd(c,'utf8'):'# Covered so far\n\nWritten by tools/check.mjs. Read it before you choose or write a topic: nothing is taught twice.\n',row=`\n## Day ${N}: ${COURSE[N-1].t}`,date=new Date().toLocaleDateString('sv',{timeZone:'Asia/Kolkata'});
   const keep=old.split(/(?=\n## Day )/).filter(s=>!s.startsWith(row+'\n'));wr(c,keep.join('').trimEnd()+`\n${row}\nMade ${date}. Ideas: ${deck.ideas.join('; ')}.\nSources: ${deck.src.join('; ')}\n`);
   feed();console.log(`Day ${N} is open.`)}
+process.exit();

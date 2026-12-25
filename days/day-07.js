@@ -135,7 +135,7 @@ for step in range(3):
   w = w - 0.20 * slope
   print(round(w, 3))
 <i># 0.331, 0.463, 0.49</i></code></pre>
-  <h3>In a real training</h3><p>The step size is called the learning rate. It is the first setting to check when a training goes wrong. If the loss grows, or turns into “nan” (not a number), the steps are often too long. Day 55 looks at how to choose it.</p>
+  <h3>In a real training</h3><p>The step size is called the learning rate. It is the first setting to check when a training goes wrong. If the loss grows, or turns into “nan” (not a number), the steps are often too long. Day 47 looks at how to choose it.</p>
   <p class="take">The slope gives the direction. How far you go is your choice.</p>`},
 
  {lv:'Intermediate',tone:'make',time:'morning',scene:'typo',t:'The loss chooses what hurts',p:'One typing mistake moves the line, or it does not.',deep:`
@@ -168,7 +168,7 @@ loss = (w - 0.5)**2
 loss.backward()
 w.grad   <i># -0.6</i></code></pre>
   <p>While the model calculates, PyTorch writes down each small step. Then <code>backward()</code> goes through the list from the end to the start and works out the slope for every knob. For all of GPT-2 this took 0.26 seconds, with the forward part included. That is about four and a half times one look, however many knobs there are.</p>
-  <p>The method is called backpropagation. Day 54 opens it up.</p>
+  <p>The method is called backpropagation. Day 46 opens it up.</p>
   <h3>Where the slow way is still useful</h3><p>As a test. If you write your own backward step, nudge a few knobs and compare. If the numbers differ, your code is wrong.</p>
   <p class="take">One pass forward gives the loss. One pass back gives every knob its own slope.</p>`},
 
@@ -185,7 +185,7 @@ for step in range(50):
   w -= 0.1 * 2*(miss * z).mean()
   b -= 0.1 * 2*miss.mean()</code></pre>
   <p>Keep the average and the spread. New data must go through the same two numbers, or the model reads a different unit.</p>
-  <h3>Inside an LLM</h3><p>Deep networks have the same problem in every layer. Layer norm (day 59) keeps the numbers in a similar range all the way through.</p>
+  <h3>Inside an LLM</h3><p>Deep networks have the same problem in every layer. Layer norm (day 51) keeps the numbers in a similar range all the way through.</p>
   <p class="take">If a training is slow, look at the units of your input before you look for a larger computer.</p>`},
 
  {lv:'Advanced',tone:'cc',time:'night',scene:'beam',t:'The slope sees only nearby',p:'Its promise holds for a short step. Then the ground bends away.',deep:`

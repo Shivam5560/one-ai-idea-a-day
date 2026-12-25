@@ -154,7 +154,7 @@ who(nlp("The small dog chased "
   <h3>The moves</h3><table><thead><tr><th>Move</th><th>Means</th></tr></thead><tbody><tr><th>B, begin</th><td>a longer name starts</td></tr><tr><th>I, in</th><td>it goes on</td></tr><tr><th>L, last</th><td>it ends here</td></tr><tr><th>U, unit</th><td>a name of one word (“single” in the picture)</td></tr><tr><th>O, out</th><td>no name</td></tr></tbody></table>
   <p>B and U also choose the kind, such as B-PERSON or U-GPE. This pipeline knows 18 kinds. The step is called named entity recognition, NER.</p>
   <h3>Why not give each word a label alone?</h3><p>Because then a name could end without a beginning. With moves, only legal steps are allowed: after “begin”, only “in” or “last” can follow.</p>
-  <h3>Where you would use it</h3><ul><li><b>Personal data:</b> find people and places, and hide them before a text goes to an LLM. Test it first: it will miss some.</li><li><b>RAG:</b> store the firms and dates of a chunk as metadata, then filter by them (day 109).</li></ul>
+  <h3>Where you would use it</h3><ul><li><b>Personal data:</b> find people and places, and hide them before a text goes to an LLM. Test it first: it will miss some.</li><li><b>RAG:</b> store the firms and dates of a chunk as metadata, then filter by them (day 149).</li></ul>
   <p class="take">NER does not look names up in a list. It judges each word by its form and its neighbours.</p>`},
 
  {lv:'Intermediate',tone:'make',time:'morning',scene:'ending',t:'Endings give words away',p:'spaCy has never seen “blicking”. Its ending and neighbours tell enough.',deep:`
